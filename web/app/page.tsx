@@ -1,29 +1,35 @@
+import { Suspense } from "react";
+
 interface Tarefa {
   id: number;
   titulo: string;
   feita: boolean;
 }
 
-async function buscarTarefas(): Promise<Tarefa[]> {
+async function ListaTarefas() {
   const resposta = await fetch("http://localhost:3001/tarefas", {
     cache: "no-store",
   });
-  return resposta.json();
-}
-
-export default async function Home() {
-  const tarefas = await buscarTarefas();
+  const tarefas: Tarefa[] = await resposta.json();
 
   return (
-    <main style={{padding: 24}}>
+    <ul>
+      {tarefas.map((tarefa) => (
+        <li key={tarefa.id}>
+          {tarefa.feita ? "✅" : "⬜"} {tarefa.titulo}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function Home() {
+  return (
+    <main style={{ padding: 24 }}>
       <h1>Minhas tarefas</h1>
-      <ul>
-        {tarefas.map((tarefas) => (
-          <li key={tarefas.id}>
-            {tarefas.feita ? "✅" : "⬜"} {tarefas.titulo}
-          </li>
-        ))}
-      </ul>
+      <Suspense fallback={<p>Carregando...</p>}>
+        <ListaTarefas />
+      </Suspense>
     </main>
-  )
+  );
 }
