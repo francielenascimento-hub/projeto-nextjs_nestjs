@@ -1,3 +1,4 @@
+import FormularioTarefa from "./FormularioTarefa";
 import { Suspense } from "react";
 
 interface Tarefa {
@@ -27,6 +28,7 @@ export default function Home() {
   return (
     <main style={{ padding: 24 }}>
       <h1>Minhas tarefas</h1>
+      <FormularioTarefa/>
       <Suspense fallback={<p>Carregando...</p>}>
         <ListaTarefas />
       </Suspense>
