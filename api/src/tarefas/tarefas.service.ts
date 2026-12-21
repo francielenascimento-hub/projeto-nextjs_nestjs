@@ -17,5 +17,15 @@ export class TarefasService {
     listarTodas(): Tarefa[] {
         return this.tarefas;
     }
+
+    criar(titulo: string): Tarefa {
+        const nova: Tarefa = {
+            id: this.tarefas.length + 1,
+            titulo,
+            feita: false,
+        };
+        this.tarefas.push(nova);
+        return nova;
+    }
 }
 
