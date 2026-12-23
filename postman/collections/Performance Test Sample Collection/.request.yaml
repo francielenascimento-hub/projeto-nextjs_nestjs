@@ -1,0 +1,8 @@
+$kind: http-request
+name: ""
+url: http://localhost:3001/tarefas/3
+method: DELETE
+body:
+  type: json
+  content: '{"titulo": "Minha nova tarefa"}'
+order: 1000

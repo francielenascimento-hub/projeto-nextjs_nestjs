@@ -1,11 +1,7 @@
-import FormularioTarefa from "./FormularioTarefa";
 import { Suspense } from "react";
-
-interface Tarefa {
-  id: number;
-  titulo: string;
-  feita: boolean;
-}
+import FormularioTarefa from "./FormularioTarefa";
+import ItemTarefa from "./ItemTarefa";
+import type { Tarefa } from "./ItemTarefa";
 
 async function ListaTarefas() {
   const resposta = await fetch("http://localhost:3001/tarefas", {
@@ -16,9 +12,7 @@ async function ListaTarefas() {
   return (
     <ul>
       {tarefas.map((tarefa) => (
-        <li key={tarefa.id}>
-          {tarefa.feita ? "✅" : "⬜"} {tarefa.titulo}
-        </li>
+        <ItemTarefa key={tarefa.id} tarefa={tarefa}/>
       ))}
     </ul>
   );
@@ -27,7 +21,7 @@ async function ListaTarefas() {
 export default function Home() {
   return (
     <main style={{ padding: 24 }}>
-      <h1>Minhas tarefas</h1>
+      <h1>MINHAS TAREFAS</h1>
       <FormularioTarefa/>
       <Suspense fallback={<p>Carregando...</p>}>
         <ListaTarefas />

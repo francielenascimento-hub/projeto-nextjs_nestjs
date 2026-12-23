@@ -20,7 +20,7 @@ export class TarefasService {
 
     criar(titulo: string): Tarefa {
         const nova: Tarefa = {
-            id: this.tarefas.length + 1,
+            id: Math.max(0, ...this.tarefas.map((t) => t.id)) + 1,
             titulo,
             feita: false,
         };
@@ -35,6 +35,14 @@ export class TarefasService {
         }
         tarefa.feita = !tarefa.feita;
         return tarefa;
+    }
+
+    remover(id: number): void {
+        const indice = this.tarefas.findIndex((t) => t.id === id);
+        if (indice === -1) {
+            throw new NotFoundException('Tarefa não encontrada');
+        }
+        this.tarefas.splice(indice, 1);
     }
 }
 
