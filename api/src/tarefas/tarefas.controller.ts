@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseIntPipe, Patch, Post } from '@nestjs/common';
 import { TarefasService } from './tarefas.service.js';
 
 @Controller('tarefas')
@@ -13,5 +13,10 @@ export class TarefasController {
     @Post()
     criar(@Body() dados: {titulo: string}) {
         return this.tarefasService.criar(dados.titulo);
+    }
+
+    @Patch(':id')
+    alternar(@Param('id', ParseIntPipe) id: number) {
+        return this.tarefasService.alternar(id);
     }
 }

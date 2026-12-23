@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 
 export interface Tarefa {
     id: number;
@@ -26,6 +26,15 @@ export class TarefasService {
         };
         this.tarefas.push(nova);
         return nova;
+    }
+
+    alternar(id: number): Tarefa {
+        const tarefa = this.tarefas.find((t) => t.id === id);
+        if (!tarefa) {
+            throw new NotFoundException('Tarefa não encontrada');
+        }
+        tarefa.feita = !tarefa.feita;
+        return tarefa;
     }
 }
 
